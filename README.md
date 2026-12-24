@@ -37,20 +37,19 @@ assets/og-cover.jpg · favicon.svg
   (`youtubeWatch`는 히어로/카드의 "YouTube ↗" 링크용.)
 - **《흡혈귀단》 10부작** — `parts` 배열의 각 부 `youtube` 필드에 영상 ID 또는 주소를 넣으면 그 편이 활성화되어
   상영관의 10부작 목록에서 바로 재생됩니다. 빈 문자열이면 "준비 중"으로 남습니다.
-  현재는 1부 〈La Tête coupée〉(`RUfUdcmSR8I`)만 공개되어 `status: "partial"`로 두었고,
-  카드에는 공개된 첫 부작을 기준으로 `Part I Screening` 배지가 표시되며 카드를 열면 1부가 바로 재생됩니다.
-  모든 부작이 연결되면 `status`를 `"available"`로 바꾸면 됩니다.
+  현재 1부~10부 전편이 연결되어 `status: "available"`이며, 카드에는 `Now Screening` 배지가 표시되고
+  카드를 열면 1부부터 바로 재생됩니다. 상영관의 10부작 목록에서 원하는 편을 골라 재생할 수 있습니다.
 - **In the Vault** — `HONDON_VAULT` 배열에 한 줄씩 추가합니다.
 
-### 예시 — 《국가의 탄생》 상영 개시
+### 예시 — 새 작품 상영 개시
 
 ```js
 {
-  id: "birth-of-a-nation-1915",
+  id: "film-id",
   // …
   status: "available",
-  youtube: "https://www.youtube.com/embed/VIDEO_ID",
-  youtubeWatch: "https://youtu.be/VIDEO_ID"
+  youtube: "hJ69YLFp_tU",
+  youtubeWatch: "https://youtu.be/hJ69YLFp_tU"
 }
 ```
 

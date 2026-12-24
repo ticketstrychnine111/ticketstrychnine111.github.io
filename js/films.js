@@ -57,7 +57,7 @@ window.HONDON_FILMS = [
     director: "루이 푀이야드",
     directorEn: "Louis Feuillade",
     runtime: "10부작 무성 시리얼",
-    status: "partial",                // 1부 공개 · 2부부터 순차 공개
+    status: "available",              // 1부~10부 전편 공개
     youtube: "",
     youtubeWatch: "",
     cover: "assets/les-vampires-1915.svg",
@@ -71,19 +71,19 @@ window.HONDON_FILMS = [
     specs: [
       { label: "판본", value: "프랑스 10부작 무성 시리얼 (1915–1916)" },
       { label: "감독", value: "루이 푀이야드 (Louis Feuillade)" },
-      { label: "상영", value: "1부 상영 중 · 2부부터 순차 공개 예정" }
+      { label: "상영", value: "1부~10부 전편 상영" }
     ],
     parts: [
       { no: 1,  ord: "I",    titleOrig: "La Tête coupée",         titleKo: "잘린 머리",         youtube: "RUfUdcmSR8I" },
-      { no: 2,  ord: "II",   titleOrig: "La Bague qui tue",       titleKo: "사람을 죽이는 반지", youtube: "" },
-      { no: 3,  ord: "III",  titleOrig: "Le Cryptogramme rouge",  titleKo: "붉은 암호",         youtube: "" },
-      { no: 4,  ord: "IV",   titleOrig: "Le Spectre",             titleKo: "유령",              youtube: "" },
-      { no: 5,  ord: "V",    titleOrig: "L'Évasion",              titleKo: "탈출",              youtube: "" },
-      { no: 6,  ord: "VI",   titleOrig: "Les Yeux qui fascinent", titleKo: "현혹하는 눈동자",    youtube: "" },
-      { no: 7,  ord: "VII",  titleOrig: "Satanas",                titleKo: "사타나스",           youtube: "" },
-      { no: 8,  ord: "VIII", titleOrig: "Le Maître de la foudre", titleKo: "번개의 지배자",     youtube: "" },
-      { no: 9,  ord: "IX",   titleOrig: "L'Homme des poisons",    titleKo: "독약의 사나이",      youtube: "" },
-      { no: 10, ord: "X",    titleOrig: "Les Noces sanglantes",   titleKo: "피의 결혼",          youtube: "" }
+      { no: 2,  ord: "II",   titleOrig: "La Bague qui tue",       titleKo: "죽음을 부르는 반지", youtube: "OjT4hvjrRvE" },
+      { no: 3,  ord: "III",  titleOrig: "Le Cryptogramme rouge",  titleKo: "붉은 암호문",       youtube: "vUeJm8D32CE" },
+      { no: 4,  ord: "IV",   titleOrig: "Le Spectre",             titleKo: "유령",              youtube: "_6G3V-mXogs" },
+      { no: 5,  ord: "V",    titleOrig: "L'Évasion du mort",      titleKo: "죽은 자의 탈출",    youtube: "MuPYcyYgiV8" },
+      { no: 6,  ord: "VI",   titleOrig: "Les Yeux qui fascinent", titleKo: "최면의 눈",         youtube: "4pAF-pVO-dE" },
+      { no: 7,  ord: "VII",  titleOrig: "Satanas",                titleKo: "사타나스",           youtube: "0UGd4Uh6V0g" },
+      { no: 8,  ord: "VIII", titleOrig: "Le Maître de la foudre", titleKo: "천둥의 지배자",     youtube: "e10JXIDGCVo" },
+      { no: 9,  ord: "IX",   titleOrig: "L'Homme des poisons",    titleKo: "독살자",            youtube: "xO4o7FhqOK8" },
+      { no: 10, ord: "X",    titleOrig: "Les Noces sanglantes",   titleKo: "피의 결혼식",        youtube: "FDIuIvZZKYg" }
     ]
   },
 
@@ -100,9 +100,9 @@ window.HONDON_FILMS = [
     director: "D. W. 그리피스",
     directorEn: "D. W. Griffith",
     runtime: "3시간 12분",
-    status: "preparing",
-    youtube: "",
-    youtubeWatch: "",
+    status: "available",
+    youtube: "hJ69YLFp_tU",
+    youtubeWatch: "https://youtu.be/hJ69YLFp_tU",
     cover: "assets/birth-1915.jpg",
     coverAlt: "말을 몰며 달리는 기마대의 무리 — 《국가의 탄생》의 한 장면",
     still: "assets/birth-1915-b.jpg",
