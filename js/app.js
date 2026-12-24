@@ -384,6 +384,19 @@
     });
   }
 
+  /* ── service worker (PWA app shell) ─────────────────────────────────── */
+  function initServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    const register = () => {
+      navigator.serviceWorker.register('sw.js').catch((err) => {
+        // 등록 실패는 사이트 이용을 막지 않는다.
+        console.warn('[HONDON] Service worker registration failed:', err);
+      });
+    };
+    if (document.readyState === 'complete') register();
+    else window.addEventListener('load', register, { once: true });
+  }
+
   /* ── boot ─────────────────────────────────────────────────────────────── */
   function boot() {
     initReveal();
@@ -391,6 +404,7 @@
     renderVault();
     initHeader();
     initModal();
+    initServiceWorker();
 
     window.requestAnimationFrame(() => document.body.classList.add('is-loaded'));
 

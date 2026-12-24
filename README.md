@@ -16,16 +16,27 @@ https://hondoncollection.github.io
 
 ```
 index.html            단일 페이지 (Hero · Collection · In the Vault · About · Footer · Screening Room modal)
-css/style.css         전체 스타일 (모노크롬 다크)
+css/style.css         전체 스타일 (모노크롬 다크 · standalone safe-area 대응)
 js/films.js           ★ 작품 데이터 (HONDON_FILMS · HONDON_VAULT)
-js/app.js             카드/볼트 렌더링, 스크롤 리빌, 상영관 모달
+js/app.js             카드/볼트 렌더링, 스크롤 리빌, 상영관 모달, 서비스 워커 등록
+manifest.webmanifest  PWA 매니페스트 (name · standalone · 아이콘 192/512)
+sw.js                 서비스 워커 — 정적 셸만 network-first 캐시 (외부 요청 미간섭)
 assets/moon-1902.jpg  Spine #001 대표 스틸컷 (1902 오리지널 프린트에서 추출 · 히어로 배경 겸용)
 assets/moon-1902-b.jpg
 assets/les-vampires-1915.svg   Spine #002 전용 오리지널 아트워크 (흑백 · 16:9)
 assets/birth-1915.jpg Spine #003 대표 스틸컷
 assets/birth-1915-b.jpg
 assets/og-cover.jpg · favicon.svg
+assets/icon-192.png · icon-512.png · apple-touch-icon.png   PWA 앱 아이콘 (흑백 H 모노그램)
 ```
+
+## PWA (홈 화면 앱)
+
+- iOS Safari 공유 → **홈 화면에 추가** / Android Chrome **앱 설치**로 standalone 앱처럼 실행됩니다.
+- 아이콘은 `#0D0D0D` 풀블리드 위 화이트 Cormorant Garamond 세리프 `H` 모노그램(라운드 코너는 OS가 처리).
+- `sw.js`는 `index.html` · `css/style.css` · `js/app.js` · `js/films.js` · `assets/*` 정적 셸만 캐시하며,
+  같은 출처 GET 요청에만 network-first(오프라인 시 캐시 fallback)로 동작합니다. YouTube 임베드 · Google Fonts · jsDelivr 등 외부 요청은 건드리지 않습니다.
+- 셸 파일을 바꾸면 `sw.js`의 `CACHE_NAME` 버전(`hondon-shell-v1`)을 올려 주세요.
 
 ## 작품 추가 / 유튜브 링크 연결
 
