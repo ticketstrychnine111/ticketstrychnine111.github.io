@@ -60,9 +60,8 @@ window.HONDON_FILMS = [
     status: "available",              // 1부~10부 전편 공개
     youtube: "",
     youtubeWatch: "",
-    cover: "assets/les-vampires-1915.svg",
-    coverAlt: "《흡혈귀단》 오리지널 포스터 아트워크",
-    coverIsArt: true,
+    cover: "assets/les-vampires-1915.jpg",
+    coverAlt: "긴 소파에 기대 누워 카메라를 바라보는 검은 전신 타이츠 차림의 이르마 베프(무시도라) — 《흡혈귀단》의 상징적인 흑백 스틸컷",
     still: "",
     stillAlt: "",
     printNote: "",

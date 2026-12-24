@@ -23,7 +23,7 @@ manifest.webmanifest  PWA 매니페스트 (name · standalone · 아이콘 192/5
 sw.js                 서비스 워커 — 정적 셸만 network-first 캐시 (외부 요청 미간섭)
 assets/moon-1902.jpg  Spine #001 대표 스틸컷 (1902 오리지널 프린트에서 추출 · 히어로 배경 겸용)
 assets/moon-1902-b.jpg
-assets/les-vampires-1915.svg   Spine #002 전용 오리지널 아트워크 (흑백 · 16:9)
+assets/les-vampires-1915.jpg   Spine #002 대표 스틸컷 (무시도라 · 이르마 베프 · 1915 퍼블릭 도메인 스틸, 16:9)
 assets/birth-1915.jpg Spine #003 대표 스틸컷
 assets/birth-1915-b.jpg
 assets/og-cover.jpg · favicon.svg
@@ -36,7 +36,7 @@ assets/icon-192.png · icon-512.png · apple-touch-icon.png   PWA 앱 아이콘 
 - 아이콘은 `#0D0D0D` 풀블리드 위 화이트 Cormorant Garamond 세리프 `H` 모노그램(라운드 코너는 OS가 처리).
 - `sw.js`는 `index.html` · `css/style.css` · `js/app.js` · `js/films.js` · `assets/*` 정적 셸만 캐시하며,
   같은 출처 GET 요청에만 network-first(오프라인 시 캐시 fallback)로 동작합니다. YouTube 임베드 · Google Fonts · jsDelivr 등 외부 요청은 건드리지 않습니다.
-- 셸 파일을 바꾸면 `sw.js`의 `CACHE_NAME` 버전(`hondon-shell-v1`)을 올려 주세요.
+- 셸 파일을 바꾸면 `sw.js`의 `CACHE_NAME` 버전(`hondon-shell-v2`)을 올려 주세요.
 
 ## 작품 추가 / 유튜브 링크 연결
 
@@ -74,5 +74,5 @@ assets/icon-192.png · icon-512.png · apple-touch-icon.png   PWA 앱 아이콘 
 - 영상: 1902–1924년 오리지널 무성 프린트 (Wikimedia Commons / Archive.org 퍼블릭 도메인)
 - 음악: Library of Congress National Jukebox 78rpm · Musopen (퍼블릭 도메인 · CC0)
 - 스틸컷: 각 작품의 오리지널 프린트에서 단일 프레임 추출
-- 《흡혈귀단》 포스터 아트워크: HONDON COLLECTION 오리지널 제작 (SVG)
+- 《흡혈귀단》 포스터 스틸컷: Wikimedia Commons — `Musidora in Les Vampires.jpg` (퍼블릭 도메인, 무시도라 · 이르마 베프)
 - 서체: Cormorant Garamond · Noto Serif KR · Inter (Google Fonts) · Pretendard (오픈소스)

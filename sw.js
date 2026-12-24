@@ -7,7 +7,7 @@
    · 네트워크 우선: 온라인이면 항상 최신 파일을 받고(캐시도 갱신), 오프라인일
      때만 캐시로 떨어진다. 배포 직후 낡은 셸이 남지 않는다.
    ========================================================================== */
-const CACHE_NAME = 'hondon-shell-v1';
+const CACHE_NAME = 'hondon-shell-v2';
 
 const SHELL = [
   './',
@@ -26,7 +26,7 @@ const SHELL = [
   './assets/moon-1902-b.jpg',
   './assets/birth-1915.jpg',
   './assets/birth-1915-b.jpg',
-  './assets/les-vampires-1915.svg'
+  './assets/les-vampires-1915.jpg'
 ];
 
 /* ── install: 정적 셸 미리 캐시 ─────────────────────────────────────────── */
