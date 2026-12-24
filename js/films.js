@@ -4,10 +4,12 @@
    · 작품 추가: HONDON_FILMS 배열에 객체 하나를 더하면 카드·상영관·내비게이션이
      자동으로 따라갑니다. spine 번호(001, 002 …)는 표시 순서대로 쓰세요.
    · 유튜브 상영 링크 연결: status 를 "preparing" → "available" 로 바꾸고
-     youtube 에 임베드 주소 (https://www.youtube.com/embed/VIDEO_ID) 를 넣으면
-     상영관 모달에서 바로 재생됩니다.
+     youtube 에 영상 ID("6by2e8zBpa4") 또는 임베드 주소
+     (https://www.youtube.com/embed/VIDEO_ID) 를 넣으면 상영관 모달에서 바로 재생됩니다.
    · 《흡혈귀단》처럼 여러 부작인 작품은 parts 배열의 각 부에 youtube 를 넣으면
      그 부부터 즉시 재생되고, 빈 문자열("")이면 "준비 중"으로 표시됩니다.
+     일부 부작만 공개된 작품은 status: "partial" 로 두면 카드에
+     "Part I Screening" 처럼 공개된 편을 기준으로 상영 상태가 표시됩니다.
    ========================================================================== */
 
 window.HONDON_FILMS = [
@@ -24,7 +26,7 @@ window.HONDON_FILMS = [
     director: "조르주 멜리에스",
     directorEn: "Georges Méliès",
     runtime: "12분 46초",
-    status: "available",            // "available" | "preparing"
+    status: "available",            // "available" | "partial" | "preparing"
     youtube: "https://www.youtube.com/embed/6by2e8zBpa4",
     youtubeWatch: "https://youtu.be/6by2e8zBpa4",
     cover: "assets/moon-1902.jpg",
@@ -55,7 +57,7 @@ window.HONDON_FILMS = [
     director: "루이 푀이야드",
     directorEn: "Louis Feuillade",
     runtime: "10부작 무성 시리얼",
-    status: "preparing",
+    status: "partial",                // 1부 공개 · 2부부터 순차 공개
     youtube: "",
     youtubeWatch: "",
     cover: "assets/les-vampires-1915.svg",
@@ -69,10 +71,10 @@ window.HONDON_FILMS = [
     specs: [
       { label: "판본", value: "프랑스 10부작 무성 시리얼 (1915–1916)" },
       { label: "감독", value: "루이 푀이야드 (Louis Feuillade)" },
-      { label: "상영", value: "1부부터 10부까지 순차 공개 예정" }
+      { label: "상영", value: "1부 상영 중 · 2부부터 순차 공개 예정" }
     ],
     parts: [
-      { no: 1,  ord: "I",    titleOrig: "La Tête coupée",         titleKo: "잘린 머리",         youtube: "" },
+      { no: 1,  ord: "I",    titleOrig: "La Tête coupée",         titleKo: "잘린 머리",         youtube: "RUfUdcmSR8I" },
       { no: 2,  ord: "II",   titleOrig: "La Bague qui tue",       titleKo: "사람을 죽이는 반지", youtube: "" },
       { no: 3,  ord: "III",  titleOrig: "Le Cryptogramme rouge",  titleKo: "붉은 암호",         youtube: "" },
       { no: 4,  ord: "IV",   titleOrig: "Le Spectre",             titleKo: "유령",              youtube: "" },

@@ -44,15 +44,58 @@
     $$('.reveal', root).forEach((el) => revealObserver.observe(el));
   }
 
+  /* ── youtube helpers ─────────────────────────────────────────────────── */
+  // 영상 ID("RUfUdcmSR8I") 또는 임베드·시청 주소 어느 쪽을 넣어도 임베드 주소로 맞춘다.
+  function videoIdFrom(value) {
+    if (!value) return '';
+    const raw = String(value).trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+    const match = raw.match(/(?:youtube\.com\/(?:embed\/|watch\?v=|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+    return match ? match[1] : '';
+  }
+
+  function embedUrl(value) {
+    const id = videoIdFrom(value);
+    return id ? `https://www.youtube.com/embed/${id}` : '';
+  }
+
+  function firstPlayablePartIndex(film) {
+    if (!Array.isArray(film.parts)) return null;
+    const index = film.parts.findIndex((p) => !!embedUrl(p.youtube));
+    return index === -1 ? null : index;
+  }
+
+  // "available" (전편·단편 상영) | "partial" (일부 부작 상영) | "preparing"
+  function screeningState(film) {
+    if (film.status === 'available' || embedUrl(film.youtube)) return 'available';
+    const first = firstPlayablePartIndex(film);
+    if (first != null) {
+      const all = film.parts.every((p) => !!embedUrl(p.youtube));
+      return all ? 'available' : 'partial';
+    }
+    return 'preparing';
+  }
+
+  function statusLabel(film, state) {
+    if (state === 'available') return 'Now Screening';
+    if (state === 'partial') {
+      const index = firstPlayablePartIndex(film);
+      const part = (index != null && film.parts) ? film.parts[index] : null;
+      return `Part ${part ? (part.ord || part.no) : 'I'} Screening`;
+    }
+    return 'In Preparation';
+  }
+
   /* ── render: collection cards ────────────────────────────────────────── */
   function renderCard(film) {
-    const available = film.status === 'available';
+    const state = screeningState(film);
+    const available = state !== 'preparing';
     const meta = [film.year, film.runtime, film.director].filter(Boolean).map(esc).join(' &middot; ');
     return `
       <article class="card reveal" data-film-id="${esc(film.id)}">
         <button class="card-media" type="button" data-open-film="${esc(film.id)}" aria-label="《${esc(film.titleKo)}》 상영관 열기">
           <img src="${esc(film.cover)}" alt="${esc(film.coverAlt || film.titleKo)}" loading="lazy" decoding="async" width="1200" height="675">
-          <span class="card-badge${available ? '' : ' is-off'}">${available ? 'Now Screening' : 'In Preparation'}</span>
+          <span class="card-badge${available ? '' : ' is-off'}">${esc(statusLabel(film, state))}</span>
           <span class="card-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5 L18.5 12 L8.5 18.5 Z" fill="currentColor"/></svg>
           </span>
@@ -137,9 +180,9 @@
 
   function embedUrlFor(film, partIndex) {
     if (partIndex != null && Array.isArray(film.parts) && film.parts[partIndex]) {
-      return film.parts[partIndex].youtube || '';
+      return embedUrl(film.parts[partIndex].youtube);
     }
-    return film.youtube || '';
+    return embedUrl(film.youtube);
   }
 
   function withParams(url) {
@@ -169,14 +212,14 @@
       <p class="parts-title">${count === 10 ? 'Les Dix Épisodes' : 'Episodes'} — ${count} Parts</p>
       <ol class="part-list">
         ${film.parts.map((p, i) => {
-          const has = !!p.youtube;
+          const has = !!embedUrl(p.youtube);
           const active = modal.currentPart === i && has;
           return `<li>
             <button class="part-btn${active ? ' is-active' : ''}" type="button" data-part="${i}" ${has ? '' : 'disabled aria-disabled="true"'}>
               <span class="p-ord" aria-hidden="true">${esc(p.ord || p.no)}</span>
               <span class="p-orig" lang="fr">${esc(p.titleOrig || '')}</span>
               <span class="p-ko">${esc(p.titleKo || '')}</span>
-              <span class="p-state">준비 중</span>
+              <span class="p-state">${has ? '상영 중' : '준비 중'}</span>
             </button>
           </li>`;
         }).join('')}
@@ -197,8 +240,11 @@
     }
     const isArt = !!film.coverIsArt;
     const part = (partIndex != null && film.parts) ? film.parts[partIndex] : null;
+    const hasSomeParts = firstPlayablePartIndex(film) != null;
     const note = film.parts && film.parts.length
-      ? `${film.parts.length}부작 각 편의 유튜브 상영 링크가 연결되는 대로 이 상영관에서 바로 재생됩니다.`
+      ? (hasSomeParts
+          ? '이 편의 상영 링크는 아직 연결되지 않았습니다. 나머지 부작도 순차적으로 공개됩니다.'
+          : `${film.parts.length}부작 각 편의 유튜브 상영 링크가 연결되는 대로 이 상영관에서 바로 재생됩니다.`)
       : '유튜브 상영 링크가 연결되는 대로 이 상영관에서 바로 재생됩니다.';
     modal.stage.innerHTML = `
       <div class="stage-preparing${isArt ? ' is-art' : ''}">
@@ -214,7 +260,7 @@
   function updateModalChrome(film) {
     if (!modal.root) return;
     modal.spine.textContent = 'SPINE #' + film.spine;
-    modal.status.textContent = film.status === 'available' ? 'NOW SCREENING' : 'IN PREPARATION';
+    modal.status.textContent = statusLabel(film, screeningState(film));
     modal.title.textContent = film.titleKo;
     modal.orig.textContent = [film.titleOrig, film.year].filter(Boolean).join(' · ');
     const idx = filmIndexById(film.id);
@@ -229,6 +275,11 @@
     if (!film || !modal.root) return;
     window.clearTimeout(modal.clearTimer);
     modal.currentId = film.id;
+    // 부작 목록이 있고 작품 단위 링크가 없으면, 공개된 첫 번째 부작부터 바로 연다.
+    if (partIndex == null && !embedUrl(film.youtube)) {
+      const first = firstPlayablePartIndex(film);
+      if (first != null) partIndex = first;
+    }
     modal.currentPart = (partIndex != null) ? partIndex : null;
     updateModalChrome(film);
     fillMeta(film);

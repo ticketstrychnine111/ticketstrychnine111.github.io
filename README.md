@@ -33,10 +33,13 @@ assets/og-cover.jpg · favicon.svg
 
 - **새 작품 추가** — `HONDON_FILMS` 배열에 객체를 하나 더하고 `spine` 번호를 이어 붙입니다.
 - **유튜브 상영 링크 연결** — 해당 작품의 `status`를 `"preparing"` → `"available"`로 바꾸고
-  `youtube`에 임베드 주소(`https://www.youtube.com/embed/VIDEO_ID`)를 넣으면 상영관 모달에서 바로 재생됩니다.
+  `youtube`에 영상 ID(`6by2e8zBpa4`) 또는 임베드 주소(`https://www.youtube.com/embed/VIDEO_ID`)를 넣으면 상영관 모달에서 바로 재생됩니다.
   (`youtubeWatch`는 히어로/카드의 "YouTube ↗" 링크용.)
-- **《흡혈귀단》 10부작** — `parts` 배열의 각 부 `youtube` 필드에 주소를 넣으면 그 편이 활성화되어
+- **《흡혈귀단》 10부작** — `parts` 배열의 각 부 `youtube` 필드에 영상 ID 또는 주소를 넣으면 그 편이 활성화되어
   상영관의 10부작 목록에서 바로 재생됩니다. 빈 문자열이면 "준비 중"으로 남습니다.
+  현재는 1부 〈La Tête coupée〉(`RUfUdcmSR8I`)만 공개되어 `status: "partial"`로 두었고,
+  카드에는 공개된 첫 부작을 기준으로 `Part I Screening` 배지가 표시되며 카드를 열면 1부가 바로 재생됩니다.
+  모든 부작이 연결되면 `status`를 `"available"`로 바꾸면 됩니다.
 - **In the Vault** — `HONDON_VAULT` 배열에 한 줄씩 추가합니다.
 
 ### 예시 — 《국가의 탄생》 상영 개시
