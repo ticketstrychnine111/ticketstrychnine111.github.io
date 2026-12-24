@@ -77,28 +77,22 @@
   }
 
   function statusLabel(film, state) {
-    if (state === 'available') return 'Now Screening';
+    if (state === 'available') return '상영 중';
     if (state === 'partial') {
       const index = firstPlayablePartIndex(film);
       const part = (index != null && film.parts) ? film.parts[index] : null;
-      return `Part ${part ? (part.ord || part.no) : 'I'} Screening`;
+      return `${part ? (part.ord || part.no) : 'I'}부부터 상영`;
     }
-    return 'In Preparation';
+    return '준비 중';
   }
 
   /* ── render: collection cards ────────────────────────────────────────── */
   function renderCard(film) {
-    const state = screeningState(film);
-    const available = state !== 'preparing';
-    const meta = [film.year, film.runtime, film.director].filter(Boolean).map(esc).join(' &middot; ');
+    const meta = [film.director, film.year, film.runtime].filter(Boolean).map(esc).join(' &middot; ');
     return `
       <article class="card reveal" data-film-id="${esc(film.id)}">
-        <button class="card-media" type="button" data-open-film="${esc(film.id)}" aria-label="《${esc(film.titleKo)}》 상영관 열기">
+        <button class="card-media" type="button" data-open-film="${esc(film.id)}" aria-label="《${esc(film.titleKo)}》 감상하기">
           <img src="${esc(film.cover)}" alt="${esc(film.coverAlt || film.titleKo)}" loading="lazy" decoding="async" width="1200" height="675">
-          <span class="card-badge${available ? '' : ' is-off'}">${esc(statusLabel(film, state))}</span>
-          <span class="card-play" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.5 L18.5 12 L8.5 18.5 Z" fill="currentColor"/></svg>
-          </span>
         </button>
         <div class="card-body">
           <h3 class="card-title">${esc(film.titleKo)}</h3>
@@ -120,13 +114,11 @@
     if (!host) return;
     host.innerHTML = VAULT.map((v) => `
       <li class="vault-item reveal">
-        <span class="vault-no" aria-hidden="true">${esc(v.no)}</span>
+        <span class="vault-title">${esc(v.titleKo)}<em>${esc(v.titleOrig)}</em></span>
         <span class="vault-meta">
           <span class="vault-year">${esc(v.year)}</span>
           <span class="vault-director">${esc(v.director)}</span>
         </span>
-        <span class="vault-title">${esc(v.titleKo)}<em>${esc(v.titleOrig)}</em></span>
-        <span class="vault-state">In restoration</span>
       </li>`).join('');
     observeNewReveals(host);
   }
@@ -171,7 +163,7 @@
   /* ── Screening Room modal ────────────────────────────────────────────── */
   const modal = {
     root: null, dialog: null, stage: null, meta: null, parts: null,
-    title: null, orig: null, spine: null, status: null, counter: null,
+    title: null, orig: null, status: null, counter: null,
     prev: null, next: null,
     currentId: null, currentPart: null, lastFocus: null, clearTimer: 0
   };
@@ -208,8 +200,9 @@
     }
     modal.parts.hidden = false;
     const count = film.parts.length;
+    const playable = film.parts.filter((p) => !!embedUrl(p.youtube)).length;
     modal.parts.innerHTML = `
-      <p class="parts-title">${count === 10 ? 'Les Dix Épisodes' : 'Episodes'} — ${count} Parts</p>
+      <p class="parts-title">${count}부작 · 회차 선택 <span class="parts-count">${playable === count ? `${count}편 모두 상영 중` : `${count}편 중 ${playable}편 상영 중`}</span></p>
       <ol class="part-list">
         ${film.parts.map((p, i) => {
           const has = !!embedUrl(p.youtube);
@@ -250,7 +243,7 @@
       <div class="stage-preparing${isArt ? ' is-art' : ''}">
         <img class="stage-art" src="${esc(film.cover)}" alt="" aria-hidden="true">
         <div class="stage-plaque">
-          <p class="st-kicker">Screening Room — In Preparation</p>
+          <p class="st-kicker">준비 중</p>
           <h3>${part ? esc(`${part.ord || part.no} · ${part.titleOrig}`) : '상영관 준비 중'}</h3>
           <p>${esc(part ? '이 편의 상영 링크는 아직 연결되지 않았습니다.' : note)}</p>
         </div>
@@ -259,15 +252,13 @@
 
   function updateModalChrome(film) {
     if (!modal.root) return;
-    modal.spine.textContent = 'SPINE #' + film.spine;
     modal.status.textContent = statusLabel(film, screeningState(film));
     modal.title.textContent = film.titleKo;
     modal.orig.textContent = [film.titleOrig, film.year].filter(Boolean).join(' · ');
     const idx = filmIndexById(film.id);
-    const last = FILMS.length ? FILMS[FILMS.length - 1].spine : film.spine;
-    modal.counter.textContent = `${film.spine} / ${last}`;
-    if (modal.prev) modal.prev.setAttribute('aria-label', `이전 척추: ${FILMS[(idx - 1 + FILMS.length) % FILMS.length].titleKo}`);
-    if (modal.next) modal.next.setAttribute('aria-label', `다음 척추: ${FILMS[(idx + 1) % FILMS.length].titleKo}`);
+    modal.counter.textContent = `${idx + 1} / ${FILMS.length}`;
+    if (modal.prev) modal.prev.setAttribute('aria-label', `이전 작품: ${FILMS[(idx - 1 + FILMS.length) % FILMS.length].titleKo}`);
+    if (modal.next) modal.next.setAttribute('aria-label', `다음 작품: ${FILMS[(idx + 1) % FILMS.length].titleKo}`);
   }
 
   function showFilm(id, partIndex) {
@@ -347,7 +338,6 @@
     modal.parts = $('#screeningParts');
     modal.title = $('#screeningTitle');
     modal.orig = $('#screeningOrig');
-    modal.spine = $('#screeningSpine');
     modal.status = $('#screeningStatus');
     modal.counter = $('#screeningCounter');
     modal.prev = $('#screeningPrev');
